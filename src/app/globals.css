@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --ring: #93c5fd;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --primary: #60a5fa;
+  --primary-foreground: #09090b;
+  --ring: #1d4ed8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Nội dung bài viết MDX */
+.prose-post {
+  line-height: 1.8;
+}
+.prose-post h2 { font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+.prose-post h3 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+.prose-post p { margin: 1rem 0; }
+.prose-post a { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.prose-post ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; }
+.prose-post ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0; }
+.prose-post blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }
+.prose-post :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+}
+.prose-post pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.prose-post table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+.prose-post th, .prose-post td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+
+/* Màu code theo chế độ sáng/tối (rehype-pretty-code + shiki) */
+.prose-post pre[data-theme] { background-color: var(--shiki-light-bg); }
+.prose-post pre[data-theme] span { color: var(--shiki-light); }
+.dark .prose-post pre[data-theme] { background-color: var(--shiki-dark-bg); }
+.dark .prose-post pre[data-theme] span { color: var(--shiki-dark); }
+
+@media print {
+  header, footer, .no-print { display: none !important; }
 }

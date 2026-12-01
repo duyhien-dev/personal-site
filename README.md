@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website cá nhân (Next.js + TypeScript)
 
-## Getting Started
+Khung website cá nhân cho dân công nghệ: Trang chủ, Giới thiệu, Dự án, Blog (MDX), CV và Liên hệ.
 
-First, run the development server:
+## Công nghệ
+
+| Phần | Công cụ |
+| --- | --- |
+| Ngôn ngữ | TypeScript |
+| Front end | Next.js 16 (App Router), React 19, Tailwind CSS 4, component kiểu shadcn/ui, lucide-react |
+| Blog | MDX trong `content/blog`, tô màu code bằng rehype-pretty-code + Shiki |
+| Back end | Server Actions (form liên hệ), Route Handler (`/api/views/[slug]` đếm lượt xem) |
+| Database | PostgreSQL (Neon hoặc Supabase) qua Drizzle ORM |
+| Email | Resend |
+| SEO | Metadata, Open Graph image, `sitemap.xml`, `robots.txt`, `rss.xml` |
+| Hosting | Vercel |
+
+Website chạy được ngay cả khi **chưa có database hay Resend**: form liên hệ vẫn hoạt động (chỉ ghi log), lượt xem bị ẩn.
+
+## Chạy trên máy
+
+Cần Node.js 20.9 trở lên.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # rồi điền giá trị (có thể để trống lúc đầu)
+npm run dev                  # mở http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cấu trúc thư mục
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+content/blog/          Bài viết .mdx (frontmatter: title, description, date, tags, draft)
+drizzle/               File migration SQL do drizzle-kit sinh ra
+src/app/               Các trang và API (App Router)
+  actions/contact.ts   Server Action xử lý form liên hệ (zod + DB + Resend)
+  api/views/[slug]/    API đếm lượt xem bài viết
+src/components/        Component giao diện (ui/ là các component kiểu shadcn)
+src/db/                Kết nối DB và schema Drizzle
+src/lib/site.ts        Tên, mô tả, mạng xã hội, menu  ← sửa đầu tiên
+src/lib/projects.ts    Danh sách dự án
+src/app/about, src/app/cv   Nội dung Giới thiệu và CV
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tuỳ chỉnh nội dung
 
-## Learn More
+1. Sửa `src/lib/site.ts`: tên, chức danh, email, link GitHub/LinkedIn/X.
+2. Sửa `src/lib/projects.ts`: dự án của bạn.
+3. Sửa nội dung trong `src/app/about/page.tsx` và `src/app/cv/page.tsx`.
+4. Viết bài: tạo file `content/blog/ten-bai.mdx`:
 
-To learn more about Next.js, take a look at the following resources:
+   ```mdx
+   ---
+   title: "Tiêu đề"
+   description: "Mô tả ngắn"
+   date: "2026-12-01"
+   tags: ["nextjs"]
+   ---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Nội dung bài viết...
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Thêm `draft: true` để bài chỉ hiện khi chạy `npm run dev`.
 
-## Deploy on Vercel
+## Các bước bạn cần tự làm (tài khoản dịch vụ)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Database (tuỳ chọn, miễn phí)
+- Tạo project trên [Neon](https://neon.tech) hoặc [Supabase](https://supabase.com).
+- Copy connection string vào `DATABASE_URL` trong `.env.local` (Supabase: dùng "Transaction pooler", cổng 6543).
+- Tạo bảng: `npm run db:migrate`
+- Xem dữ liệu (tin nhắn liên hệ, lượt xem): `npm run db:studio`
+- Khi sửa `src/db/schema.ts`: chạy `npm run db:generate` rồi `npm run db:migrate`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Email cho form liên hệ (tuỳ chọn, miễn phí)
+- Tạo tài khoản [Resend](https://resend.com), lấy API key → `RESEND_API_KEY`.
+- `CONTACT_TO_EMAIL` = email bạn muốn nhận tin.
+- Lúc đầu dùng `CONTACT_FROM_EMAIL=Website <onboarding@resend.dev>` (chỉ gửi được tới email đăng ký Resend). Khi có tên miền, xác minh nó trên Resend rồi đổi thành `Website <hello@tenmien.com>`.
+
+### 3. Đưa lên mạng với Vercel
+- Đẩy code lên GitHub.
+- Vào [vercel.com/new](https://vercel.com/new), chọn repo, bấm Deploy.
+- Vào Settings → Environment Variables, thêm các biến giống `.env.local` và đặt `NEXT_PUBLIC_SITE_URL` là địa chỉ thật (ví dụ `https://tenmien.com`).
+- Từ giờ mỗi lần `git push`, Vercel tự deploy.
+
+### 4. Tên miền
+- Mua tên miền ở Cloudflare hoặc Namecheap.
+- Vercel → Settings → Domains → thêm tên miền, rồi tạo bản ghi DNS theo hướng dẫn của Vercel.
+
+### 5. Thống kê (tuỳ chọn)
+- Bật Vercel Analytics trong dashboard Vercel, rồi `npm i @vercel/analytics` và thêm `<Analytics />` vào `src/app/layout.tsx`.
+
+## Lệnh hữu ích
+
+| Lệnh | Tác dụng |
+| --- | --- |
+| `npm run dev` | Chạy chế độ phát triển |
+| `npm run build` / `npm start` | Build và chạy bản production |
+| `npm run lint` / `npm run typecheck` | Kiểm tra code |
+| `npm run db:generate` / `db:migrate` / `db:studio` | Quản lý database |
+
+## Thêm component shadcn/ui
+
+File `components.json` đã có sẵn, nên có thể thêm component bằng:
+
+```bash
+npx shadcn@latest add dialog
+```
+
+Các component trong `src/components/ui` được viết tay theo phong cách shadcn, bạn có thể ghi đè bằng bản chính thức nếu muốn.

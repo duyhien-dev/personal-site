@@ -1,0 +1,35 @@
+---
+title: "Website này được xây bằng gì?"
+description: "Next.js, TypeScript, Tailwind CSS, MDX, PostgreSQL và Vercel: tổng quan kiến trúc của website."
+date: "2026-11-28"
+tags: ["nextjs", "typescript", "kiến trúc"]
+---
+
+Website này dùng một ngôn ngữ duy nhất là **TypeScript** cho cả front end lẫn back end.
+
+## Các thành phần
+
+| Phần | Công nghệ |
+| --- | --- |
+| Front end | Next.js (App Router), Tailwind CSS |
+| Nội dung | MDX |
+| Back end | Server Actions, Route Handlers |
+| Database | PostgreSQL + Drizzle ORM |
+| Email | Resend |
+| Hosting | Vercel |
+
+## Ví dụ code
+
+Server Action xử lý form liên hệ trông như sau:
+
+```ts
+"use server";
+
+export async function sendContact(_prev: ContactState, formData: FormData) {
+  const name = formData.get("name");
+  // kiểm tra dữ liệu, lưu DB, gửi email...
+  return { ok: true, message: "Cảm ơn bạn!" };
+}
+```
+
+Code được tô màu tự động nhờ `rehype-pretty-code`.
