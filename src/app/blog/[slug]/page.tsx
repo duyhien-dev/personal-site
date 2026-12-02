@@ -28,7 +28,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!post) notFound();
 
   return (
-    <article className="flex flex-col gap-8">
+    <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 pt-12">
       <header className="flex flex-col gap-4">
         <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
           ← Tất cả bài viết

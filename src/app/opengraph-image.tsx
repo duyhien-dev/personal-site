@@ -17,12 +17,13 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#09090b",
-          color: "#fafafa",
+          background: "#0b1120",
+          color: "#e6edf6",
         }}
       >
+        <div style={{ fontSize: 28, color: "#2dd4bf", marginBottom: 24 }}>{"$ whoami"}</div>
         <div style={{ fontSize: 72, fontWeight: 700 }}>{siteConfig.name}</div>
-        <div style={{ fontSize: 36, color: "#60a5fa", marginTop: 16 }}>{siteConfig.role}</div>
+        <div style={{ fontSize: 36, color: "#2dd4bf", marginTop: 16 }}>{siteConfig.role}</div>
       </div>
     ),
     size,

@@ -2,30 +2,39 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================
+   BẢNG MÀU. Đổi màu nhấn ở --primary (cả chế độ sáng và tối).
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #f8fafc;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
-  --primary: #2563eb;
+  --card-foreground: #0f172a;
+  --muted: #eef2f6;
+  --muted-foreground: #475569;
+  --border: #dbe2ea;
+  --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --ring: #93c5fd;
+  --ring: #0f766e;
+  --todo: #b45309;
+  --todo-bg: #fef3c7;
+  --grid: rgb(15 23 42 / 0.06);
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --muted: #1c1c1f;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --primary: #60a5fa;
-  --primary-foreground: #09090b;
-  --ring: #1d4ed8;
+  --background: #0b1120;
+  --foreground: #e6edf6;
+  --card: #111a2e;
+  --card-foreground: #e6edf6;
+  --muted: #17223a;
+  --muted-foreground: #9fb0c6;
+  --border: #23314d;
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --ring: #5eead4;
+  --todo: #fcd34d;
+  --todo-bg: rgb(252 211 77 / 0.1);
+  --grid: rgb(148 163 184 / 0.07);
 }
 
 @theme inline {
@@ -39,13 +48,78 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
+  --color-todo: var(--todo);
+  --color-todo-bg: var(--todo-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* chừa chỗ cho thanh menu dính khi bấm link "/#..." */
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* Viền focus rõ ràng khi dùng bàn phím */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Nền lưới mờ ở phần mở đầu */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+/* Con trỏ nhấp nháy kiểu terminal */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--primary);
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* Hiện dần khi cuộn tới (chỉ khi JavaScript chạy) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tôn trọng cài đặt "giảm chuyển động" của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .caret { animation: none; }
 }
 
 /* Nội dung bài viết MDX */

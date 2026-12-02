@@ -18,6 +18,7 @@ export function ThemeToggle() {
 
 // Chạy trước khi trang hiển thị để tránh nháy màu khi tải trang
 export const themeScript = `(() => {
+  document.documentElement.classList.add("js");
   try {
     const t = localStorage.getItem("theme");
     const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
